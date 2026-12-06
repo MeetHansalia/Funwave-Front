@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { requireRole } from "@/lib/dal";
-import { DashboardShell } from "@/app/components/dashboard-shell";
+import DashboardShell from "../components/dashboard-shell";
 
 async function AdminDashboard() {
   const user = await requireRole(["admin"]);

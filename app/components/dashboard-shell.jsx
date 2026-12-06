@@ -1,37 +1,41 @@
-import { logout } from "@/app/actions/auth";
-import { ThemeToggle } from "@/app/components/theme-toggle";
+"use client";
 
-export function DashboardShell({ name, email, role, title, description }) {
+import dynamic from "next/dynamic";
+import Customisebar from "@/components/Dashboard/Customisebar";
+import DashboardHeader from "@/components/Dashboard/DashboardHeader";
+
+const DashboardSidebar = dynamic(
+  () => import("@/components/Dashboard/Sidebar"),
+  {
+    ssr: false,
+    loading: () => <aside className="dash-sidebar" aria-hidden="true" />,
+  },
+);
+
+export default function DashboardShell({
+  name,
+  email,
+  role,
+  title,
+  description,
+}) {
   return (
     <main className="dash-shell">
-      <header className="dash-header">
-        <div className="dash-brand">
-          <span className="login-logo-mark" aria-hidden="true">
-            F
-          </span>
-          <div>
-            <p className="login-logo-name">
-              fun<span>wave</span>
-            </p>
-            <p className="login-logo-sub">{role} workspace</p>
-          </div>
-        </div>
-        <div className="dash-header-actions">
-          <ThemeToggle />
-          <form action={logout}>
-            <button type="submit" className="dash-logout">
-              Logout
-            </button>
-          </form>
-        </div>
-      </header>
+      <DashboardSidebar role={role} name={name} />
 
-      <section className="dash-content">
-        <p className="dash-eyebrow">Signed in as {email}</p>
-        <h1>{title}</h1>
-        <p className="dash-copy">{description}</p>
-        <p className="dash-welcome">Welcome back, {name}.</p>
-      </section>
+      <div className="dash-main">
+        <DashboardHeader role={role} name={name} email={email} />
+
+        {(title || description) && (
+          <section className="dash-content">
+            {title ? <h1>{title}</h1> : null}
+            {description ? <p className="dash-copy">{description}</p> : null}
+            {name ? <p className="dash-welcome">Welcome back, {name}.</p> : null}
+          </section>
+        )}
+      </div>
+
+      <Customisebar />
     </main>
   );
 }
