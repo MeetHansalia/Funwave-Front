@@ -1,0 +1,99 @@
+---
+description: New React components must be const arrow function components with a colocated style.js
+alwaysApply: true
+---
+
+# React Function Components & Styles
+
+When creating or scaffolding any new React component in this project, follow these rules.
+
+## Function components only
+
+- Use **const arrow function** components in this exact shape:
+
+```javascript
+const ComponentName = () => {
+  return (
+    // JSX
+  );
+};
+```
+
+- With props:
+
+```javascript
+const ComponentName = ({ title }) => {
+  return (
+    // JSX
+  );
+};
+```
+
+- Do **not** use class components (`extends React.Component` / `extends Component`).
+- Do **not** use `function ComponentName() {}` declarations for components.
+- Prefer hooks (`useState`, `useEffect`, etc.) for state and side effects.
+- Prefer a default export after the const declaration.
+
+```javascript
+// ❌ BAD — class component
+import React, { Component } from "react";
+import { chatClassNames as styles } from "./style";
+
+class Chat extends Component {
+  render() {
+    const { title } = this.props;
+    return <section className={styles.content}>{title}</section>;
+  }
+}
+
+export default Chat;
+
+// ❌ BAD — function declaration
+function Chat({ title }) {
+  return <section className={styles.content}>{title}</section>;
+}
+
+// ✅ GOOD — const arrow function
+import { chatClassNames as styles } from "./style";
+
+const Chat = ({ title }) => {
+  return (
+    <section className={styles.content}>{title}</section>
+  );
+};
+
+export default Chat;
+```
+
+## One style.js per component
+
+- Every component folder must include its own `style.js` next to the component file (typically `index.js` + `style.js`).
+- Put **all** style-related code for that component in `style.js` — class names, style objects, CSS-in-JS helpers, etc.
+- Do **not** inline styles, define style maps, or hardcode style class strings inside the component file.
+- Import styles from `./style` in the component.
+
+```javascript
+// style.js
+export const chatClassNames = {
+  content: "dash-content",
+  copy: "dash-copy",
+};
+
+// index.js
+import { chatClassNames as styles } from "./style";
+```
+
+## File layout
+
+```
+ComponentName/
+  index.js   # const ComponentName = () => { return (...) }
+  style.js   # all styles for this component
+```
+
+## Checklist for new components
+
+1. `const ComponentName = () => { return (...) }` (not class, not `function` declaration)
+2. Dedicated `style.js` in the same folder
+3. Component imports and uses styles from `./style`
+4. No style definitions left in the component file

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 html {
-  --accent: #0095ff;
-  --accent-hover: #0086e6;
+  --accent: #0099f5;
+  --accent-hover: #0082dd;
   --accent-soft: #dbeafe;
   --accent-soft-fg: #0b4f8a;
   --background: #e8e8ef;
@@ -30,7 +30,7 @@ html {
   --topbar-icon: #5b647a;
   --topbar-cta: var(--accent);
   --topbar-cta-hover: var(--accent-hover);
-  --topbar-cta-text: #ffffff;
+  --topbar-cta-text: #0a0a0a;
   --topbar-avatar-bg: color-mix(in srgb, var(--accent) 18%, #15204a);
   --topbar-avatar-text: color-mix(in srgb, var(--accent) 55%, #ffffff);
   --sidebar-bg: #0d0d0d;
@@ -65,11 +65,11 @@ html {
 }
 
 html[data-theme="dark"] {
-  --background: #0d0d0d;
+  --background: #000000;
   --foreground: #f2f2f2;
-  --card: #141414;
-  --card-muted: #1a1a1a;
-  --border: #222222;
+  --card: #242424;
+  --card-muted: #303030;
+  --border: #363636;
   --primary: var(--accent);
   --primary-hover: var(--accent-hover);
   --info-bg: color-mix(in srgb, var(--accent) 16%, #1a1a1a);
@@ -77,40 +77,40 @@ html[data-theme="dark"] {
   --label: #8a8a8a;
   --error: #ff8a80;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-  --input-bg: #141414;
-  --toggle-bg: #1a1a1a;
-  --toggle-border: #2a2a2a;
-  --dash-surface: #141414;
-  --topbar-bg: #0d0d0d;
+  --input-bg: #242424;
+  --toggle-bg: #303030;
+  --toggle-border: #404040;
+  --dash-surface: #000000;
+  --topbar-bg: #000000;
   --topbar-border: #1c1c1c;
   --topbar-muted: #8a8a8a;
-  --topbar-search-bg: #1a1a1a;
-  --topbar-search-border: #2a2a2a;
-  --topbar-shortcut-bg: #111111;
+  --topbar-search-bg: #242424;
+  --topbar-search-border: #363636;
+  --topbar-shortcut-bg: #1a1a1a;
   --topbar-icon: #cfcfcf;
   --topbar-cta: var(--accent);
   --topbar-cta-hover: var(--accent-hover);
-  --topbar-cta-text: #ffffff;
+  --topbar-cta-text: #0a0a0a;
   --topbar-avatar-bg: color-mix(in srgb, var(--accent) 22%, #111827);
   --topbar-avatar-text: color-mix(in srgb, var(--accent) 55%, #ffffff);
-  --sidebar-bg: #0d0d0d;
+  --sidebar-bg: #000000;
   --sidebar-border: #1a1a1a;
   --sidebar-text: #9a9a9a;
   --sidebar-title: #6a6a6a;
   --sidebar-heading: #f5f5f5;
   --sidebar-active: var(--accent);
-  --sidebar-active-bg: color-mix(in srgb, var(--accent) 16%, #0d0d0d);
+  --sidebar-active-bg: color-mix(in srgb, var(--accent) 16%, #000000);
   --sidebar-hover-bg: rgba(255, 255, 255, 0.05);
   --sidebar-badge-bg: var(--accent);
   --sidebar-badge-text: #ffffff;
   --sidebar-avatar-bg: color-mix(in srgb, var(--accent) 22%, #111827);
   --sidebar-avatar-text: color-mix(in srgb, var(--accent) 55%, #ffffff);
-  --customise-bg: #0d0d0d;
+  --customise-bg: #000000;
   --customise-fg: #f2f2f2;
   --customise-muted: #8a8a8a;
-  --customise-border: #222222;
-  --customise-surface: #141414;
-  --customise-surface-hover: #1a1a1a;
+  --customise-border: #2a2a2a;
+  --customise-surface: #242424;
+  --customise-surface-hover: #303030;
   --customise-choice-border: #2a2a2a;
   --customise-choice-hover-border: #3a3a3a;
   --customise-choice-text: #cfcfcf;
@@ -915,24 +915,35 @@ body {
 }
 
 .dash-topbar-cta {
-  height: 36px;
-  padding: 0 1rem;
+  height: 32px;
+  padding: 0 0.85rem;
   border: none;
-  border-radius: 10px;
-  background: var(--topbar-cta);
-  color: var(--topbar-cta-text);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #0a0a0a;
   font: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, transform 0.15s ease;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--topbar-cta) 35%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: background 0.15s ease, filter 0.15s ease;
+  box-shadow: none;
 }
 
 .dash-topbar-cta:hover {
-  background: var(--topbar-cta-hover);
-  transform: translateY(-1px);
+  background: var(--accent-hover);
+  filter: brightness(1.05);
+}
+
+.dash-topbar-cta-plus {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  color: inherit;
 }
 
 .dash-topbar-tools {
@@ -965,15 +976,36 @@ body {
   color: var(--accent);
 }
 
+.dash-topbar-notifications {
+  position: relative;
+}
+
+.dash-topbar-bell {
+  color: #b0b0b0;
+}
+
+.dash-topbar-bell:hover {
+  color: #d4d4d4;
+}
+
 .dash-topbar-bell-dot {
   position: absolute;
-  top: 7px;
-  right: 8px;
+  top: 6px;
+  right: 7px;
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #ff4d4d;
-  box-shadow: 0 0 0 2px var(--topbar-bg);
+  background: #ff3b30;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .dash-topbar-bell {
+  color: #6b738a;
+}
+
+html[data-theme="light"] .dash-topbar-bell:hover {
+  color: #1a1a1a;
 }
 
 .dash-topbar-avatar-form {

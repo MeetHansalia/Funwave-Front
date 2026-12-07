@@ -16,8 +16,8 @@ export const CUSTOMISE_COLORS = [
   {
     id: "blue",
     label: "Blue",
-    swatch: "#0095ff",
-    hover: "#0086e6",
+    swatch: "#0099f5",
+    hover: "#0082dd",
     soft: "#dbeafe",
     softFg: "#0b4f8a",
   },

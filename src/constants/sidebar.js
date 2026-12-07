@@ -13,7 +13,8 @@ export const SIDEBAR_SECTIONS = [
         label: "Dashboard",
         icon: "dashboard",
         title: "Dashboard",
-        description: "Track performance, activity, and key metrics in one place.",
+        description:
+          "Welcome back. Here's what's happening with your business today.",
       },
       {
         id: "analytics",
