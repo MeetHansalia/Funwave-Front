@@ -1,63 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { DoubleCheckIcon, NOTIFICATION_ICONS } from "./icons";
+import { useDispatch } from "react-redux";
+import { NOTIFICATIONS } from "@/constants/notifications";
+import { notificationsToggle } from "@/redux/Header/slice";
+import { setSelectedOption } from "@/redux/Sidebar/slice";
+import {
+  DoubleCheckIcon,
+  NOTIFICATION_ICONS,
+} from "@/components/System/Notifications/icons";
 import {
   notificationsDropdownClassNames as classNames,
   notificationsDropdownCss,
   notificationsDropdownStyles as styles,
 } from "./style";
 
-const INITIAL_NOTIFICATIONS = [
-  {
-    id: "n-1",
-    title: "New order received",
-    detail: "Emma Wilson placed order #4521 for $299",
-    time: "2 min ago",
-    icon: "cart",
-    color: "#0099f5",
-    unread: true,
-  },
-  {
-    id: "n-2",
-    title: "Payment processed",
-    detail: "Payment of $1,499 from Sofia Garcia confirmed",
-    time: "15 min ago",
-    icon: "card",
-    color: "#009294",
-    unread: true,
-  },
-  {
-    id: "n-3",
-    title: "New review",
-    detail: 'James Chen left a 5-star review: "Amazing!"',
-    time: "1 hour ago",
-    icon: "star",
-    color: "#d48e00",
-    unread: true,
-  },
-  {
-    id: "n-4",
-    title: "Order shipped",
-    detail: "Order #4518 has been shipped to customer",
-    time: "2 hours ago",
-    icon: "truck",
-    color: "#a95cbb",
-    unread: false,
-  },
-  {
-    id: "n-5",
-    title: "New customer",
-    detail: "Alex Rivera created a new account",
-    time: "3 hours ago",
-    icon: "user",
-    color: "#22c55e",
-    unread: true,
-  },
-];
-
 const NotificationsDropdown = () => {
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  const dispatch = useDispatch();
+  const [notifications, setNotifications] = useState(
+    () => NOTIFICATIONS.slice(0, 5),
+  );
   const unreadCount = notifications.filter((item) => item.unread).length;
 
   const handleMarkAllRead = () => {
@@ -72,6 +34,11 @@ const NotificationsDropdown = () => {
         item.id === id ? { ...item, unread: false } : item,
       ),
     );
+  };
+
+  const handleViewAll = () => {
+    dispatch(setSelectedOption("notifications"));
+    dispatch(notificationsToggle(false));
   };
 
   return (
@@ -159,6 +126,7 @@ const NotificationsDropdown = () => {
           type="button"
           className={classNames.viewAll}
           style={styles.viewAll}
+          onClick={handleViewAll}
         >
           View all notifications
         </button>
