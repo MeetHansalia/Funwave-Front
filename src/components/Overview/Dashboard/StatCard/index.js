@@ -156,7 +156,7 @@ const StatCard = ({
                   cy={activePoint.y}
                   r="3.25"
                   fill={sparkColor}
-                  stroke="#ffffff"
+                  stroke="var(--card)"
                   strokeWidth="2"
                 />
               </g>

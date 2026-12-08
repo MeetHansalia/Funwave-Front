@@ -1,6 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useDispatch } from "react-redux";
+import { applyDocumentTheme } from "@/lib/customise-theme";
+import { setCustomiseTheme } from "@/redux/Customise/slice";
 
 function readTheme() {
   if (typeof document === "undefined") return "light";
@@ -61,17 +64,14 @@ function MoonIcon() {
 }
 
 export function ThemeToggle({ className = "theme-toggle" }) {
+  const dispatch = useDispatch();
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "light");
   const isDark = theme === "dark";
 
   function toggleTheme() {
     const next = isDark ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // ignore storage failures
-    }
+    applyDocumentTheme(next);
+    dispatch(setCustomiseTheme(next));
   }
 
   return (

@@ -36,6 +36,31 @@ export function readStoredCustomiseTheme() {
   return CUSTOMISE_DEFAULTS.theme;
 }
 
+export function resolveDocumentTheme(theme) {
+  if (theme === "system") {
+    if (typeof window === "undefined") return "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  return theme === "light" ? "light" : "dark";
+}
+
+export function applyDocumentTheme(theme) {
+  if (typeof document === "undefined") return;
+
+  const next = resolveDocumentTheme(theme);
+  document.documentElement.setAttribute("data-theme", next);
+
+  try {
+    localStorage.setItem("theme", next);
+    localStorage.setItem(CUSTOMISE_THEME_STORAGE_KEY, theme);
+  } catch {
+    // ignore storage failures
+  }
+}
+
 export function applyDocumentColor(colorId) {
   if (typeof document === "undefined") return;
 

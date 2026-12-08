@@ -198,8 +198,8 @@ const OverviewChart = () => {
           >
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0099f5" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#0099f5" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
               </linearGradient>
             </defs>
 
@@ -248,7 +248,7 @@ const OverviewChart = () => {
                     key={`bar-${point.label}`}
                     className={`${styles.bar}${hoverIndex === index ? " is-active" : ""}`}
                     d={point.path}
-                    fill="#0099f5"
+                    fill="var(--accent)"
                     style={{ animationDelay: `${index * 45}ms` }}
                   />
                 ))
@@ -263,7 +263,7 @@ const OverviewChart = () => {
                     className={`${styles.path} is-redrawing`}
                     d={chart.line}
                     fill="none"
-                    stroke="#0099f5"
+                    stroke="var(--accent)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -284,15 +284,15 @@ const OverviewChart = () => {
                   cx={activePoint.x}
                   cy={activePoint.y}
                   r="7"
-                  fill="#0099f5"
+                  fill="var(--accent)"
                   fillOpacity="0.2"
                 />
                 <circle
                   cx={activePoint.x}
                   cy={activePoint.y}
                   r="3.5"
-                  fill="#0099f5"
-                  stroke="#ffffff"
+                  fill="var(--accent)"
+                  stroke="var(--card)"
                   strokeWidth="2"
                 />
               </g>

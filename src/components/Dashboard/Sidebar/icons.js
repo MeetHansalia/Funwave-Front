@@ -51,26 +51,6 @@ export function EcommerceNavIcon(props) {
   );
 }
 
-export function CrmNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-      <circle cx="17" cy="9" r="2.2" />
-      <path d="M21.5 18.5a4 4 0 0 0-5-3.7" />
-    </IconShell>
-  );
-}
-
-export function ProjectNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M4 7h16v12H4z" />
-      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
-    </IconShell>
-  );
-}
-
 export function FinanceNavIcon(props) {
   return (
     <IconShell {...props}>
@@ -100,15 +80,6 @@ export function MarketingNavIcon(props) {
   );
 }
 
-export function AcademyNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M12 4 3 9l9 5 9-5-9-5z" />
-      <path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5" />
-    </IconShell>
-  );
-}
-
 export function LogisticsNavIcon(props) {
   return (
     <IconShell {...props}>
@@ -116,14 +87,6 @@ export function LogisticsNavIcon(props) {
       <path d="M14 11h4l3 3v2h-7" />
       <circle cx="7" cy="17.5" r="1.8" />
       <circle cx="17" cy="17.5" r="1.8" />
-    </IconShell>
-  );
-}
-
-export function SaasNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M7 16a4.5 4.5 0 0 1 .4-8.9A5.5 5.5 0 0 1 18 9.5 3.5 3.5 0 0 1 17.5 16Z" />
     </IconShell>
   );
 }
@@ -190,86 +153,6 @@ export function StoreOperationsNavIcon(props) {
       <path d="M12 12.5V22" />
       <path d="M12 12.5 20 8.5" />
       <path d="M8 14.5h3" />
-    </IconShell>
-  );
-}
-
-export function MailNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-      <path d="m4.5 7.5 7.5 6 7.5-6" />
-    </IconShell>
-  );
-}
-
-export function ChatNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16.5H10l-4.5 3v-3H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z" />
-    </IconShell>
-  );
-}
-
-export function FilesNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M4 7.5h6l2 2h8v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V7.5z" />
-      <path d="M4 7.5V6A1.5 1.5 0 0 1 5.5 4.5H10l2 2" />
-    </IconShell>
-  );
-}
-
-export function KanbanNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M6 5v14" />
-      <path d="M12 5v10" />
-      <path d="M18 5v7" />
-    </IconShell>
-  );
-}
-
-export function CalendarNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <rect x="4" y="5.5" width="16" height="14" rx="2" />
-      <path d="M8 3.5v4" />
-      <path d="M16 3.5v4" />
-      <path d="M4 10h16" />
-      <path d="M8 14h2" />
-      <path d="M12 14h2" />
-      <path d="M8 17h2" />
-    </IconShell>
-  );
-}
-
-export function WizardNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="m15 4 1.2 2.8L19 8l-2.8 1.2L15 12l-1.2-2.8L11 8l2.8-1.2L15 4z" />
-      <path d="M6.5 13.5 8 16l2.5 1.5L8 19l-1.5 2.5L5 19l-2.5-1.5L5 16l1.5-2.5z" />
-      <path d="m18 14 .8 1.8L20.5 16.5 18.8 17.3 18 19l-.8-1.7L15.5 16.5l1.7-.7L18 14z" />
-    </IconShell>
-  );
-}
-
-export function FormsNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <path d="M8 4.5h8a2 2 0 0 1 2 2V19l-3-1.5-3 1.5-3-1.5-3 1.5V6.5a2 2 0 0 1 2-2z" />
-      <path d="M10 9h4" />
-      <path d="M10 13h4" />
-    </IconShell>
-  );
-}
-
-export function EmailTemplatesNavIcon(props) {
-  return (
-    <IconShell {...props}>
-      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
-      <path d="m4.5 7.5 7.5 5.5L19.5 7.5" />
-      <path d="M9 14h6" />
     </IconShell>
   );
 }
@@ -477,28 +360,16 @@ export const SIDEBAR_ICONS = {
   dashboard: DashboardNavIcon,
   analytics: AnalyticsNavIcon,
   ecommerce: EcommerceNavIcon,
-  crm: CrmNavIcon,
-  project: ProjectNavIcon,
   finance: FinanceNavIcon,
   hr: HrNavIcon,
   marketing: MarketingNavIcon,
-  academy: AcademyNavIcon,
   logistics: LogisticsNavIcon,
-  saas: SaasNavIcon,
   charts: ChartsNavIcon,
   orders: OrdersNavIcon,
   products: ProductsNavIcon,
   customers: CustomersNavIcon,
   invoices: InvoicesNavIcon,
   storeOperations: StoreOperationsNavIcon,
-  mail: MailNavIcon,
-  chat: ChatNavIcon,
-  files: FilesNavIcon,
-  kanban: KanbanNavIcon,
-  calendar: CalendarNavIcon,
-  wizard: WizardNavIcon,
-  forms: FormsNavIcon,
-  emailTemplates: EmailTemplatesNavIcon,
   billing: BillingNavIcon,
   pricing: PricingNavIcon,
   users: UsersNavIcon,

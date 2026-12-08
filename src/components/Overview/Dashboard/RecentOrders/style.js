@@ -80,7 +80,9 @@ export const recentOrdersCss = `
   animation: odFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
   transition:
     border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .od-recent-orders.is-entered {

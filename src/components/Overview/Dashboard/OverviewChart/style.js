@@ -108,7 +108,9 @@ export const overviewChartCss = `
   animation: odOverviewEnter 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.12s forwards;
   transition:
     border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .od-overview-card:hover {

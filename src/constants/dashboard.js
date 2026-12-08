@@ -6,9 +6,9 @@ export const DASHBOARD_STATS = [
     change: "+12.5%",
     positive: true,
     icon: "dollar",
-    sparkColor: "#0099f5",
-    iconColor: "#0099f5",
-    iconBg: "rgba(0, 153, 245, 0.14)",
+    sparkColor: "var(--accent)",
+    iconColor: "var(--accent)",
+    iconBg: "color-mix(in srgb, var(--accent) 14%, transparent)",
     sparkline: [30, 34, 32, 38, 36, 44, 42, 50, 48, 56, 54, 60],
   },
   {
@@ -94,7 +94,7 @@ export const OVERVIEW_CHART_CONFIG = {
 };
 
 export const TRAFFIC_SOURCES = [
-  { label: "Direct", value: 35, color: "#0099f5" },
+  { label: "Direct", value: 35, color: "var(--accent)" },
   { label: "Organic", value: 28, color: "#009294" },
   { label: "Referral", value: 22, color: "#2389e2" },
   { label: "Social", value: 15, color: "#a95cbb" },
@@ -110,7 +110,7 @@ export const MONTHLY_GOALS = [
     percent: 88,
     current: "48,295",
     target: "55,000",
-    color: "#0099f5",
+    color: "var(--accent)",
   },
   {
     label: "New Customers",
@@ -138,7 +138,7 @@ export const RECENT_ORDERS = [
     customer: "Emma Wilson",
     email: "emma@example.com",
     initials: "EW",
-    avatarColor: "#0099f5",
+    avatarColor: "var(--accent)",
     product: "Pro Dashboard License",
     status: "Completed",
     amount: "$299.00",
@@ -201,8 +201,8 @@ export const ORDER_STATUS_STYLES = {
     color: "#4ade80",
   },
   Processing: {
-    background: "rgba(0, 153, 245, 0.16)",
-    color: "#38bdf8",
+    background: "color-mix(in srgb, var(--accent) 16%, transparent)",
+    color: "var(--accent)",
   },
   Pending: {
     background: "rgba(245, 158, 11, 0.16)",
@@ -223,7 +223,7 @@ export const RECENT_ACTIVITY = [
     detail: "Emma Wilson purchased Pro Dashboard License",
     time: "2 min ago",
     icon: "cart",
-    color: "#0099f5",
+    color: "var(--accent)",
   },
   {
     id: "act-2",

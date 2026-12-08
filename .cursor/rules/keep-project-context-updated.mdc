@@ -1,0 +1,34 @@
+---
+description: Keep .cursor project context in sync when structure changes
+alwaysApply: true
+---
+
+# Keep project context updated
+
+Living project context lives in:
+
+- `.cursor/context/PROJECT.md`
+- `.cursor/rules/project-context.mdc`
+
+## When to refresh
+
+After any structural change, regenerate context:
+
+```bash
+node .cursor/hooks/update-project-context.mjs
+```
+
+Structural changes include:
+
+- adding/removing sidebar items in `src/constants/sidebar.js`
+- adding/removing entries in `src/components/sidebarViews.js`
+- creating/deleting folders under `src/components/**`
+- changing Redux slices in `src/redux/**`
+- adding/removing app routes under `app/**`
+- dependency changes in `package.json`
+
+## Agent responsibility
+
+1. Prefer the auto-generated project context for current modules and navigation.
+2. If you make a structural change and the hook may not have run yet, run the command above before finishing.
+3. Do not hand-edit the generated context files.

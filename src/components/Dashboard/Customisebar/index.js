@@ -9,7 +9,10 @@ import {
   CUSTOMISE_LAYOUTS,
   CUSTOMISE_THEMES,
 } from "@/constants/customise";
-import { applyDocumentColor } from "@/lib/customise-theme";
+import {
+  applyDocumentColor,
+  applyDocumentTheme,
+} from "@/lib/customise-theme";
 import {
   resetCustomiseDefaults,
   setCustomiseColor,
@@ -29,25 +32,6 @@ import {
   LAYOUT_ICONS,
   THEME_ICONS,
 } from "./icons";
-
-function applyDocumentTheme(theme) {
-  if (typeof document === "undefined") return;
-
-  let next = theme;
-  if (theme === "system") {
-    next = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  document.documentElement.setAttribute("data-theme", next);
-  try {
-    localStorage.setItem("theme", next);
-    localStorage.setItem("customise-theme", theme);
-  } catch {
-    // ignore storage failures
-  }
-}
 
 function applyDocumentDirection(direction) {
   if (typeof document === "undefined") return;
