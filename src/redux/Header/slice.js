@@ -5,6 +5,7 @@ const initialState = {
   userData: [],
   colorPalette: false,
   notifications: false,
+  newOrderPageOpen: false,
 };
 
 const HeaderApiSlice = createSlice({
@@ -16,6 +17,9 @@ const HeaderApiSlice = createSlice({
     },
     notificationsToggle: (state, { payload }) => {
       state.notifications = payload;
+    },
+    newOrderPageOpen: (state, { payload }) => {
+      state.newOrderPageOpen = payload;
     },
   },
   extraReducers: (builder) => {
@@ -37,4 +41,5 @@ const HeaderApiSlice = createSlice({
 
 export const headerApiSliceReducer = HeaderApiSlice.reducer;
 
-export const { paletteToggle, notificationsToggle } = HeaderApiSlice.actions;
+export const { paletteToggle, notificationsToggle, newOrderPageOpen } =
+  HeaderApiSlice.actions;

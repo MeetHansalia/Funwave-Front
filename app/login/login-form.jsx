@@ -102,7 +102,7 @@ export function LoginForm() {
             <h1 className="login-brand-title">Welcome</h1>
             <p className="login-brand-copy">
               to Funwave Admin — manage your platform with role-based access for
-              admins, managers, and editors.
+              Admin, Manage, and Worker roles.
             </p>
           </div>
           <HexIcons />
@@ -137,7 +137,7 @@ export function LoginForm() {
                 <strong>{demoHint.role}</strong>
               </p>
               <p className="login-info-more">
-                Also try manager@funwave.com or editor@funwave.com
+                Also try manage@funwave.com or worker@funwave.com
               </p>
             </div>
           </div>

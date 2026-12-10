@@ -12,17 +12,17 @@ const USERS = [
   },
   {
     id: "2",
-    name: "Manager User",
+    name: "Manage User",
     email: DEMO_ACCOUNTS[1].email,
     password: DEMO_ACCOUNTS[1].password,
-    role: "manager",
+    role: "manage",
   },
   {
     id: "3",
-    name: "Editor User",
+    name: "Worker User",
     email: DEMO_ACCOUNTS[2].email,
     password: DEMO_ACCOUNTS[2].password,
-    role: "editor",
+    role: "worker",
   },
 ];
 

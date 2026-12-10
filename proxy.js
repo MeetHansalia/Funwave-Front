@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { decrypt } from "@/lib/session-crypto";
 import { ROLE_HOME } from "@/lib/definitions";
 
-const protectedPrefixes = ["/admin", "/manager", "/editor", "/dashboard"];
+const protectedPrefixes = ["/admin", "/manage", "/worker", "/dashboard"];
 const publicRoutes = ["/login"];
 
 export default async function proxy(req) {
@@ -27,19 +27,15 @@ export default async function proxy(req) {
 
   if (isAuthenticated && session?.role) {
     const role = session.role;
-    const roleHome = ROLE_HOME[role];
+    const roleHome = ROLE_HOME[role] ?? "/login";
 
     if (path.startsWith("/admin") && role !== "admin" && path !== roleHome) {
       return NextResponse.redirect(new URL(roleHome, req.nextUrl));
     }
-    if (
-      path.startsWith("/manager") &&
-      role !== "manager" &&
-      path !== roleHome
-    ) {
+    if (path.startsWith("/manage") && role !== "manage" && path !== roleHome) {
       return NextResponse.redirect(new URL(roleHome, req.nextUrl));
     }
-    if (path.startsWith("/editor") && role !== "editor" && path !== roleHome) {
+    if (path.startsWith("/worker") && role !== "worker" && path !== roleHome) {
       return NextResponse.redirect(new URL(roleHome, req.nextUrl));
     }
   }

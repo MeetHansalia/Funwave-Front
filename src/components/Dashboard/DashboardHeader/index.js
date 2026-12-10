@@ -6,7 +6,8 @@ import { logout } from "@/app/actions/auth";
 import { BellIcon, PaletteIcon, SearchIcon } from "@/assets/svgs";
 import { toggleCustomiseOpen } from "@/redux/Customise/slice";
 import { useDispatch, useSelector } from "react-redux";
-import { notificationsToggle } from "@/redux/Header/slice";
+import { newOrderPageOpen, notificationsToggle } from "@/redux/Header/slice";
+import { setSectionOpen, setSelectedOption } from "@/redux/Sidebar/slice";
 import NotificationsDropdown from "./NotificationsDropdown";
 
 function getInitials(name = "") {
@@ -26,7 +27,6 @@ export default function DashboardHeader({ name = "", email = "" }) {
   const isNotificationsOpen = useSelector(
     (state) => state.headerApiSlice.notifications,
   );
-
   useEffect(() => {
     if (!isNotificationsOpen) return undefined;
 
@@ -72,7 +72,15 @@ export default function DashboardHeader({ name = "", email = "" }) {
       </div>
 
       <div className="dash-topbar-actions">
-        <button type="button" className="dash-topbar-cta">
+        <button
+          type="button"
+          className="dash-topbar-cta"
+          onClick={() => {
+            dispatch(setSectionOpen({ sectionId: "commerce", open: true }));
+            dispatch(setSelectedOption("orders"));
+            dispatch(newOrderPageOpen(true));
+          }}
+        >
           <span className="dash-topbar-cta-plus" aria-hidden="true">
             +
           </span>

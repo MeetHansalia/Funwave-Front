@@ -2,7 +2,15 @@ import Dashboard from "@/components/Overview/Dashboard";
 import Analytics from "@/components/Overview/Analytics";
 import Ecommerce from "@/components/Overview/Ecommerce";
 import Finance from "@/components/Overview/Finance";
-import Hr from "@/components/Overview/Hr";
+import HrDashboard from "@/components/Hr/Dashboard";
+import HrUser from "@/components/Hr/User";
+import HrEmployee from "@/components/Hr/Employee";
+import HrAttendance from "@/components/Hr/Attendance";
+import HrLeave from "@/components/Hr/Leave";
+import HrPayroll from "@/components/Hr/Payroll";
+import HrRecruitment from "@/components/Hr/Recruitment";
+import HrTaskManagement from "@/components/Hr/TaskManagement";
+import HrAnalytics from "@/components/Hr/Analytics";
 import Marketing from "@/components/Overview/Marketing";
 import Logistics from "@/components/Overview/Logistics";
 import Charts from "@/components/Overview/Charts";
@@ -33,7 +41,15 @@ export const SIDEBAR_VIEWS = {
   "analytics": Analytics,
   "ecommerce": Ecommerce,
   "finance": Finance,
-  "hr": Hr,
+  "hr-dashboard": HrDashboard,
+  "hr-users": HrUser,
+  "hr-employee": HrEmployee,
+  "hr-attendance": HrAttendance,
+  "hr-leave": HrLeave,
+  "hr-payroll": HrPayroll,
+  "hr-recruitment": HrRecruitment,
+  "hr-task-management": HrTaskManagement,
+  "hr-analytics": HrAnalytics,
   "marketing": Marketing,
   "logistics": Logistics,
   "charts": Charts,

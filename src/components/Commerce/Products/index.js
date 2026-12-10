@@ -1,14 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useDispatch } from "react-redux";
 import {
   PRODUCTS,
   PRODUCTS_SUBTITLE,
   PRODUCT_STATUS_STYLES,
   PRODUCT_STATUS_TABS,
 } from "@/constants/products";
-import { setSelectedOption } from "@/redux/Sidebar/slice";
 import {
   ChevronIcon,
   ColumnsIcon,
@@ -19,17 +17,37 @@ import {
   SearchIcon,
   ViewsIcon,
 } from "./icons";
+import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
+import NewProduct from "./NewProduct";
 import {
   productsClassNames as classNames,
   productsCss,
   productsStyles as styles,
 } from "./style";
 
+const formatPrice = (value) => {
+  const amount = Number(value);
+  if (Number.isNaN(amount)) return "$0.00";
+  return `$${amount.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+};
+
+const formatCreatedDate = () => {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  }).format(new Date());
+};
+
 const Products = ({ title, description }) => {
-  const dispatch = useDispatch();
   const heading = title || "Products";
   const subtitle = description || PRODUCTS_SUBTITLE;
 
+  const [view, setView] = useState("list");
+  const [products, setProducts] = useState(PRODUCTS);
   const [statusFilter, setStatusFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -38,7 +56,7 @@ const Products = ({ title, description }) => {
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       const matchesStatus =
         statusFilter === "all" ||
         product.status.toLowerCase() === statusFilter;
@@ -52,7 +70,7 @@ const Products = ({ title, description }) => {
         product.category.toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [query, statusFilter]);
+  }, [products, query, statusFilter]);
 
   const total = filteredProducts.length;
   const pageCount = Math.max(1, Math.ceil(total / rowsPerPage));
@@ -75,30 +93,58 @@ const Products = ({ title, description }) => {
     setPage(1);
   };
 
+  const handleCreateProduct = (form) => {
+    const nextProduct = {
+      id: `prod-${Date.now()}`,
+      name: form.name.trim(),
+      description: form.description.trim() || "No description provided",
+      category: form.category,
+      status: form.status,
+      stock: Number(form.stock) || 0,
+      price: formatPrice(form.price),
+      created: formatCreatedDate(),
+      icon: "layout",
+      color: "var(--accent)",
+    };
+
+    setProducts((prev) => [nextProduct, ...prev]);
+    setStatusFilter("all");
+    setQuery("");
+    setPage(1);
+    setView("list");
+  };
+
+  if (view === "create") {
+    return (
+      <NewProduct
+        onCancel={() => setView("list")}
+        onCreate={handleCreateProduct}
+      />
+    );
+  }
+
   return (
     <section className={classNames.content} style={styles.root}>
       <style>{productsCss}</style>
 
-      <nav style={styles.breadcrumb} aria-label="Breadcrumb">
-        <button
-          type="button"
-          className={classNames.breadcrumbLink}
-          onClick={() => dispatch(setSelectedOption("dashboard"))}
-        >
-          Dashboard
-        </button>
-        <span style={styles.breadcrumbSep} aria-hidden="true">
-          /
-        </span>
-        <span>Products</span>
-      </nav>
+      <PageBreadcrumb
+        items={[
+          { label: "Dashboard", option: "dashboard" },
+          { label: "Products" },
+        ]}
+        backLabel="Back to dashboard"
+      />
 
       <header style={styles.header}>
         <div style={styles.titleBlock}>
           <h1 style={styles.heading}>{heading}</h1>
           <p style={styles.copy}>{subtitle}</p>
         </div>
-        <button type="button" className={classNames.addBtn}>
+        <button
+          type="button"
+          className={classNames.addBtn}
+          onClick={() => setView("create")}
+        >
           <PlusIcon />
           Add Product
         </button>

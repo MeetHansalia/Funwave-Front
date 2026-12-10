@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
 import { NOTIFICATIONS } from "@/constants/notifications";
 import { DoubleCheckIcon, NOTIFICATION_ICONS } from "./icons";
 import {
@@ -43,6 +44,14 @@ const Notifications = ({ title, description }) => {
   return (
     <section className={classNames.content} style={styles.root}>
       <style>{notificationsCss}</style>
+
+      <PageBreadcrumb
+        items={[
+          { label: "Dashboard", option: "dashboard" },
+          { label: heading },
+        ]}
+        backLabel="Back to dashboard"
+      />
 
       <header>
         <h1 style={styles.heading}>{heading}</h1>

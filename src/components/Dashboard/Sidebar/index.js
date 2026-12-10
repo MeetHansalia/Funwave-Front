@@ -3,6 +3,7 @@
 import { logout } from "@/app/actions/auth";
 import { BoltIcon } from "@/assets/svgs";
 import { SIDEBAR_SECTIONS } from "@/constants/sidebar";
+import { newOrderPageOpen } from "@/redux/Header/slice";
 import {
     setSelectedOption,
     toggleSection,
@@ -42,7 +43,8 @@ const DashboardSidebar = ({
     const initials = getInitials(name);
     const displayName = formatDisplayName(name);
     const roleLabel = String(role).toUpperCase();
-    const roleDisplay = String(role).replace(/^\w/, (c) => c.toUpperCase());
+    const roleDisplay =
+      String(role).charAt(0).toUpperCase() + String(role).slice(1);
 
     return (
         <aside
@@ -101,7 +103,10 @@ const DashboardSidebar = ({
                                                 className={`dash-sidebar-item${isActive ? " is-active" : ""}`}
                                                 aria-current={isActive ? "page" : undefined}
                                                 title={item.label}
-                                                onClick={() => dispatch(setSelectedOption(item.id))}
+                                                onClick={() => {
+                                                    dispatch(newOrderPageOpen(false));
+                                                    dispatch(setSelectedOption(item.id));
+                                                }}
                                             >
                                                 <span className="dash-sidebar-item-icon">
                                                     {Icon ? <Icon /> : null}

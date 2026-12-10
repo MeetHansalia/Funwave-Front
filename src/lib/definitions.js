@@ -1,9 +1,15 @@
-export const ROLES = ["admin", "manager", "editor"];
+export const ROLES = ["admin", "manage", "worker"];
 
 export const ROLE_HOME = {
   admin: "/admin",
-  manager: "/manager",
-  editor: "/editor",
+  manage: "/manage",
+  worker: "/worker",
+};
+
+export const ROLE_LABELS = {
+  admin: "Admin",
+  manage: "Manage",
+  worker: "Worker",
 };
 
 export const DEMO_ACCOUNTS = [
@@ -13,13 +19,13 @@ export const DEMO_ACCOUNTS = [
     password: "password",
   },
   {
-    role: "manager",
-    email: "manager@funwave.com",
+    role: "manage",
+    email: "manage@funwave.com",
     password: "password",
   },
   {
-    role: "editor",
-    email: "editor@funwave.com",
+    role: "worker",
+    email: "worker@funwave.com",
     password: "password",
   },
 ];
