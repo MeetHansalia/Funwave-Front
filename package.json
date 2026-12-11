@@ -19,7 +19,10 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@locator/babel-jsx": "^2.0.0",
     "@tailwindcss/turbopack": "4.3.3",
+    "babel-loader": "^10.1.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3"
