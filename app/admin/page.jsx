@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import FunwaveLoader from "@/components/Dashboard/FunwaveLoader";
 import { requireRole } from "@/lib/dal";
 import DashboardShell from "../components/dashboard-shell";
 
@@ -18,7 +19,7 @@ async function AdminDashboard() {
 
 export default function AdminPage() {
   return (
-    <Suspense fallback={<main className="dash-shell">Loading…</main>}>
+    <Suspense fallback={<FunwaveLoader />}>
       <AdminDashboard />
     </Suspense>
   );

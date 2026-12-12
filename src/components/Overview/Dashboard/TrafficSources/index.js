@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  TRAFFIC_SOURCES,
-  TRAFFIC_SUBTITLE,
-  TRAFFIC_TOTAL_VISITS,
-} from "@/constants/dashboard";
+import { TRAFFIC_SOURCES, TRAFFIC_TOTAL_VISITS } from "@/utils/staticData";
+import { TRAFFIC_SUBTITLE } from "@/utils/variables";
 import {
   trafficSourcesClassNames as classNames,
   trafficSourcesCss,

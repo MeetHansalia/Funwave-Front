@@ -9,6 +9,7 @@ export const taskUpdateClassNames = {
   addInput: "hr-task-add-input",
   addSubmit: "hr-task-add-submit",
   list: "hr-task-list",
+  listScrolling: "hr-task-list is-scrolling",
   row: "hr-task-row",
   rowHighlighted: "hr-task-row is-highlighted",
   grip: "hr-task-grip",
@@ -134,10 +135,39 @@ export const taskUpdateCss = `
 .hr-task-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0.25rem 0 0;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  max-height: 295px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.hr-task-list.is-scrolling {
+  scrollbar-color: color-mix(in srgb, var(--label) 35%, var(--card-muted)) transparent;
+}
+
+.hr-task-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hr-task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hr-task-list::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.hr-task-list.is-scrolling::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--label) 35%, var(--card-muted));
+}
+
+.hr-task-list.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--label) 50%, var(--card-muted));
 }
 
 .hr-task-row {

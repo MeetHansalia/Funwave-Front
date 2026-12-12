@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { NOTIFICATIONS } from "@/constants/notifications";
+import { NOTIFICATIONS } from "@/utils/staticData";
 import { notificationsToggle } from "@/redux/Header/slice";
 import { setSelectedOption } from "@/redux/Sidebar/slice";
 import {

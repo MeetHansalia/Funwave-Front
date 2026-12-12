@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { setSelectedOption } from "@/redux/Sidebar/slice";
 import { HR_INITIAL_TASKS } from "@/utils/staticData";
@@ -40,6 +40,22 @@ const TaskUpdate = () => {
   const [tasks, setTasks] = useState(HR_INITIAL_TASKS);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState("");
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
+
+  const handleListScroll = () => {
+    setIsScrolling(true);
+    if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = setTimeout(() => {
+      setIsScrolling(false);
+    }, 700);
+  };
 
   const handleToggle = (id) => {
     setTasks((prev) =>
@@ -124,7 +140,10 @@ const TaskUpdate = () => {
         </form>
       ) : null}
 
-      <ul className={classNames.list}>
+      <ul
+        className={isScrolling ? classNames.listScrolling : classNames.list}
+        onScroll={handleListScroll}
+      >
         {tasks.map((task) => (
           <li
             key={task.id}

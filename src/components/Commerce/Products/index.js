@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 import {
   PRODUCTS,
-  PRODUCTS_SUBTITLE,
   PRODUCT_STATUS_STYLES,
   PRODUCT_STATUS_TABS,
-} from "@/constants/products";
+} from "@/utils/staticData";
+import { PRODUCTS_SUBTITLE } from "@/utils/variables";
 import {
   ChevronIcon,
   ColumnsIcon,

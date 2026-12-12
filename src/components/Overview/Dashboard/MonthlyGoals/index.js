@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MONTHLY_GOALS, MONTHLY_GOALS_SUBTITLE } from "@/constants/dashboard";
+import { MONTHLY_GOALS } from "@/utils/staticData";
+import { MONTHLY_GOALS_SUBTITLE } from "@/utils/variables";
 import {
   monthlyGoalsClassNames as classNames,
   monthlyGoalsCss,

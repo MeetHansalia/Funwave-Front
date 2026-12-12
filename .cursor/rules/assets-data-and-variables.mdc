@@ -1,0 +1,25 @@
+---
+description: Keep SVGs in public/, static data and constants in utils/staticData.js, and UI text in utils/variables.js
+alwaysApply: true
+---
+
+# Assets, Static Data & Text Variables
+
+When adding or updating components and features in this project, follow these placement rules:
+
+## 1. SVGs in `public/`
+
+- Place all SVG assets in the `public/` folder (e.g. `public/svgs/` or `public/`).
+- Do **not** hardcode large inline `<svg>` illustrations or duplicate SVG icon markup across component files when an SVG asset can live in `public/`.
+
+## 2. Constants & static data in `utils/staticData.js`
+
+- Put all static data arrays, lookup tables, filter options, column definitions, and constants in `utils/staticData.js`.
+- Export them from `utils/staticData.js` and import them via `@/utils/staticData`.
+- Do **not** define static mock datasets or reusable constant lists inline inside component files.
+
+## 3. UI text in `utils/variables.js`
+
+- Put all UI text strings (headings, subtitles, button labels, placeholders, empty-state messages, tooltips, etc.) in `utils/variables.js`.
+- Export them from `utils/variables.js` and import them via `@/utils/variables`.
+- Do **not** hardcode user-facing copy directly inside JSX components when it belongs in `utils/variables.js`.

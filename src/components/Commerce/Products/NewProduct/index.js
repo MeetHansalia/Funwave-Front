@@ -2,24 +2,19 @@
 
 import { useState } from "react";
 import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
-import { PRODUCT_CATEGORIES } from "@/constants/products";
+import {
+  NEW_PRODUCT_INITIAL_FORM,
+  PRODUCT_CATEGORIES,
+} from "@/utils/staticData";
+import { NEW_PRODUCT_TEXT } from "@/utils/variables";
 import {
   newProductClassNames as classNames,
   newProductCss,
   newProductStyles as styles,
 } from "./style";
 
-const INITIAL_FORM = {
-  name: "",
-  description: "",
-  price: "",
-  stock: "",
-  category: "",
-  status: "Draft",
-};
-
 const NewProduct = ({ onCancel, onCreate }) => {
-  const [form, setForm] = useState(INITIAL_FORM);
+  const [form, setForm] = useState(NEW_PRODUCT_INITIAL_FORM);
 
   const updateField = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
@@ -36,27 +31,27 @@ const NewProduct = ({ onCancel, onCreate }) => {
 
       <PageBreadcrumb
         items={[
-          { label: "Dashboard", option: "dashboard" },
-          { label: "Products", onClick: onCancel },
-          { label: "New Product" },
+          { label: NEW_PRODUCT_TEXT.breadcrumbDashboard, option: "dashboard" },
+          { label: NEW_PRODUCT_TEXT.breadcrumbProducts, onClick: onCancel },
+          { label: NEW_PRODUCT_TEXT.breadcrumbCurrent },
         ]}
         onBack={onCancel}
-        backLabel="Back to products"
+        backLabel={NEW_PRODUCT_TEXT.backLabel}
       />
 
       <header style={styles.titleBlock}>
-        <h1 style={styles.heading}>New Product</h1>
-        <p style={styles.copy}>Add a new product to the catalog.</p>
+        <h1 style={styles.heading}>{NEW_PRODUCT_TEXT.heading}</h1>
+        <p style={styles.copy}>{NEW_PRODUCT_TEXT.copy}</p>
       </header>
 
       <form onSubmit={handleSubmit}>
         <div className="new-product-layout" style={styles.layout}>
           <section style={styles.card} aria-labelledby="product-info-title">
             <h2 id="product-info-title" style={styles.cardTitle}>
-              Product Information
+              {NEW_PRODUCT_TEXT.infoTitle}
             </h2>
             <p style={styles.cardSubtitle}>
-              Enter the basic details for the new product.
+              {NEW_PRODUCT_TEXT.infoSubtitle}
             </p>
 
             <div style={styles.formStack}>

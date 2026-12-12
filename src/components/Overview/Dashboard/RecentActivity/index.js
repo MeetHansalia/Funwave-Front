@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RECENT_ACTIVITY,
-  RECENT_ACTIVITY_SUBTITLE,
-} from "@/constants/dashboard";
+import { RECENT_ACTIVITY } from "@/utils/staticData";
+import { RECENT_ACTIVITY_SUBTITLE } from "@/utils/variables";
 import { ACTIVITY_ICONS } from "./icons";
 import {
   recentActivityClassNames as classNames,

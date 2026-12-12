@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DASHBOARD_STATS } from "@/constants/dashboard";
+import { DASHBOARD_STATS } from "@/utils/staticData";
 import MonthlyGoals from "./MonthlyGoals";
 import OverviewChart from "./OverviewChart";
 import RecentActivity from "./RecentActivity";

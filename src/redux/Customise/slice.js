@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { CUSTOMISE_DEFAULTS } from "@/constants/customise";
+import { CUSTOMISE_DEFAULTS } from "@/utils/staticData";
 
 const initialState = {
   loading: false,

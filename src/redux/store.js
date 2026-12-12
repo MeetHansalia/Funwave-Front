@@ -1,7 +1,7 @@
 "use client";
 
 import { configureStore } from "@reduxjs/toolkit";
-import { CUSTOMISE_DEFAULTS } from "@/constants/customise";
+import { CUSTOMISE_DEFAULTS } from "@/utils/staticData";
 import {
   readStoredAccentColor,
   readStoredCustomiseTheme,

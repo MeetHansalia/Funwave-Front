@@ -8,7 +8,7 @@ import {
   CUSTOMISE_DIRECTIONS,
   CUSTOMISE_LAYOUTS,
   CUSTOMISE_THEMES,
-} from "@/constants/customise";
+} from "@/utils/staticData";
 import {
   applyDocumentColor,
   applyDocumentTheme,

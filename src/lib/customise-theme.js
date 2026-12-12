@@ -3,7 +3,7 @@ import {
   CUSTOMISE_DEFAULTS,
   CUSTOMISE_THEMES,
   getCustomiseColor,
-} from "@/constants/customise";
+} from "@/utils/staticData";
 
 export const ACCENT_COLOR_STORAGE_KEY = "accent-color";
 export const CUSTOMISE_THEME_STORAGE_KEY = "customise-theme";

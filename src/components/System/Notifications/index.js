@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
-import { NOTIFICATIONS } from "@/constants/notifications";
+import { NOTIFICATIONS } from "@/utils/staticData";
 import { DoubleCheckIcon, NOTIFICATION_ICONS } from "./icons";
 import {
   notificationsClassNames as classNames,

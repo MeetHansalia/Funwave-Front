@@ -5,7 +5,7 @@ import {
   OVERVIEW_CHART_CONFIG,
   OVERVIEW_CHART_MONTHS,
   OVERVIEW_CHART_TABS,
-} from "@/constants/dashboard";
+} from "@/utils/staticData";
 import {
   colors,
   overviewChartClassNames as styles,

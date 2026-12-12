@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ORDER_STATUS_STYLES,
-  RECENT_ORDERS,
-  RECENT_ORDERS_SUBTITLE,
-} from "@/constants/dashboard";
+import { ORDER_STATUS_STYLES, RECENT_ORDERS } from "@/utils/staticData";
+import { RECENT_ORDERS_SUBTITLE } from "@/utils/variables";
 import {
   recentOrdersClassNames as classNames,
   recentOrdersCss,

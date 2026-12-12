@@ -5,24 +5,19 @@ import { useDispatch } from "react-redux";
 import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
 import { setSelectedOption } from "@/redux/Sidebar/slice";
 import {
+  NEW_ORDER_INITIAL_FORM,
+  ORDER_STATUSES,
+} from "@/utils/staticData";
+import { NEW_ORDER_TEXT } from "@/utils/variables";
+import {
   newOrderClassNames as classNames,
   newOrderCss,
   newOrderStyles as styles,
 } from "./style";
 
-const INITIAL_FORM = {
-  customerName: "",
-  customerEmail: "",
-  productName: "",
-  amount: "",
-  status: "Pending",
-};
-
-const ORDER_STATUSES = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
-
 const NewOrder = ({ onCancel, onCreate }) => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState(INITIAL_FORM);
+  const [form, setForm] = useState(NEW_ORDER_INITIAL_FORM);
 
   const updateField = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
@@ -44,17 +39,17 @@ const NewOrder = ({ onCancel, onCreate }) => {
 
       <PageBreadcrumb
         items={[
-          { label: "Dashboard", onClick: () => navigateAway("dashboard") },
-          { label: "Orders", onClick: () => navigateAway("orders") },
-          { label: "New Order" },
+          { label: NEW_ORDER_TEXT.breadcrumbDashboard, onClick: () => navigateAway("dashboard") },
+          { label: NEW_ORDER_TEXT.breadcrumbOrders, onClick: () => navigateAway("orders") },
+          { label: NEW_ORDER_TEXT.breadcrumbCurrent },
         ]}
         onBack={() => navigateAway("orders")}
-        backLabel="Back to orders"
+        backLabel={NEW_ORDER_TEXT.backLabel}
       />
 
       <header style={styles.titleBlock}>
-        <h1 style={styles.heading}>New Order</h1>
-        <p style={styles.copy}>Create a new customer order.</p>
+        <h1 style={styles.heading}>{NEW_ORDER_TEXT.heading}</h1>
+        <p style={styles.copy}>{NEW_ORDER_TEXT.copy}</p>
       </header>
 
       <form onSubmit={handleSubmit}>
