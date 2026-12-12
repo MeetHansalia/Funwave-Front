@@ -157,6 +157,59 @@ export function StoreOperationsNavIcon(props) {
   );
 }
 
+export function AddProductNavIcon(props) {
+  return (
+    <IconShell {...props}>
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+    </IconShell>
+  );
+}
+
+export function CategoriesNavIcon(props) {
+  return (
+    <IconShell {...props}>
+      <path d="M4 7h7v7H4z" />
+      <path d="M13 7h7v4h-7z" />
+      <path d="M13 13h7v4h-7z" />
+    </IconShell>
+  );
+}
+
+export function BrandsNavIcon(props) {
+  return (
+    <IconShell {...props}>
+      <path d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3z" />
+      <path d="M12 8.5v7" />
+      <path d="M9 12h6" />
+    </IconShell>
+  );
+}
+
+export function UnitsNavIcon(props) {
+  return (
+    <IconShell {...props}>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h10" />
+      <circle cx="18.5" cy="17" r="1.5" />
+    </IconShell>
+  );
+}
+
+export function StockAdjustmentNavIcon(props) {
+  return (
+    <IconShell {...props}>
+      <path d="M4 7h11" />
+      <path d="M4 12h8" />
+      <path d="M4 17h11" />
+      <path d="M16 9.5 19 7l3 2.5" />
+      <path d="M19 7v10" />
+    </IconShell>
+  );
+}
+
 export function BillingNavIcon(props) {
   return (
     <IconShell {...props}>
@@ -367,6 +420,11 @@ export const SIDEBAR_ICONS = {
   charts: ChartsNavIcon,
   orders: OrdersNavIcon,
   products: ProductsNavIcon,
+  addProduct: AddProductNavIcon,
+  categories: CategoriesNavIcon,
+  brands: BrandsNavIcon,
+  units: UnitsNavIcon,
+  stockAdjustment: StockAdjustmentNavIcon,
   customers: CustomersNavIcon,
   invoices: InvoicesNavIcon,
   storeOperations: StoreOperationsNavIcon,

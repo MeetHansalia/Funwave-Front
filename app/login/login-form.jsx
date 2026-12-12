@@ -2,7 +2,7 @@
 
 import { useActionState, useMemo } from "react";
 import { login } from "@/app/actions/auth";
-import { DEMO_ACCOUNTS, ROLES } from "@/lib/definitions";
+import { DEMO_ACCOUNTS, ROLE_LABELS, ROLES } from "@/lib/definitions";
 import { ThemeToggle } from "@/app/components/theme-toggle";
 
 const initialState = undefined;
@@ -102,7 +102,7 @@ export function LoginForm() {
             <h1 className="login-brand-title">Welcome</h1>
             <p className="login-brand-copy">
               to Funwave Admin — manage your platform with role-based access for
-              Admin, Manage, and Worker roles.
+              Admin, Manager, HR, Manage, and Worker roles.
             </p>
           </div>
           <HexIcons />
@@ -137,7 +137,8 @@ export function LoginForm() {
                 <strong>{demoHint.role}</strong>
               </p>
               <p className="login-info-more">
-                Also try manage@funwave.com or worker@funwave.com
+                Also try manager@gmail.com, HR@gmail.com, manage@funwave.com, or
+                worker@funwave.com
               </p>
             </div>
           </div>
@@ -150,7 +151,7 @@ export function LoginForm() {
               <select id="role" name="role" defaultValue="admin" required>
                 {ROLES.map((role) => (
                   <option key={role} value={role}>
-                    {role.charAt(0).toUpperCase() + role.slice(1)}
+                    {ROLE_LABELS[role] ?? role}
                   </option>
                 ))}
               </select>

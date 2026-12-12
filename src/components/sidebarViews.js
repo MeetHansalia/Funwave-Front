@@ -3,7 +3,6 @@ import Analytics from "@/components/Overview/Analytics";
 import Ecommerce from "@/components/Overview/Ecommerce";
 import Finance from "@/components/Overview/Finance";
 import HrDashboard from "@/components/Hr/Dashboard";
-import HrUser from "@/components/Hr/User";
 import HrEmployee from "@/components/Hr/Employee";
 import HrAttendance from "@/components/Hr/Attendance";
 import HrLeave from "@/components/Hr/Leave";
@@ -16,6 +15,11 @@ import Logistics from "@/components/Overview/Logistics";
 import Charts from "@/components/Overview/Charts";
 import Orders from "@/components/Commerce/Orders";
 import Products from "@/components/Commerce/Products";
+import AddProduct from "@/components/Commerce/AddProduct";
+import Categories from "@/components/Commerce/Categories";
+import Brands from "@/components/Commerce/Brands";
+import Units from "@/components/Commerce/Units";
+import StockAdjustment from "@/components/Commerce/StockAdjustment";
 import Customers from "@/components/Commerce/Customers";
 import Invoices from "@/components/Commerce/Invoices";
 import StoreOperations from "@/components/Commerce/StoreOperations";
@@ -42,7 +46,6 @@ export const SIDEBAR_VIEWS = {
   "ecommerce": Ecommerce,
   "finance": Finance,
   "hr-dashboard": HrDashboard,
-  "hr-users": HrUser,
   "hr-employee": HrEmployee,
   "hr-attendance": HrAttendance,
   "hr-leave": HrLeave,
@@ -55,6 +58,11 @@ export const SIDEBAR_VIEWS = {
   "charts": Charts,
   "orders": Orders,
   "products": Products,
+  "add-product": AddProduct,
+  "categories": Categories,
+  "brands": Brands,
+  "units": Units,
+  "stock-adjustment": StockAdjustment,
   "customers": Customers,
   "invoices": Invoices,
   "store-operations": StoreOperations,

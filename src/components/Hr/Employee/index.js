@@ -76,6 +76,7 @@ const getRoleClassName = (tone) => {
 
 const getStatusClassName = (status) => {
   if (status === "Present") return classNames.statusActive;
+  if (status === "Late") return classNames.statusLate;
   if (status === "Suspended") return classNames.statusSuspended;
   return classNames.statusInactive;
 };

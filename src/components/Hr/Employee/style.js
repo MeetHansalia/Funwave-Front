@@ -28,6 +28,7 @@ export const hrEmployeeClassNames = {
   roleAmber: "hr-emp-role is-amber",
   roleNeutral: "hr-emp-role is-neutral",
   statusActive: "hr-emp-status is-active",
+  statusLate: "hr-emp-status is-late",
   statusInactive: "hr-emp-status is-inactive",
   statusSuspended: "hr-emp-status is-suspended",
   lastActive: "hr-emp-last-active",
@@ -345,6 +346,11 @@ export const hrEmployeeCss = `
 .hr-emp-status.is-active {
   background: color-mix(in srgb, #22c55e 22%, var(--card-muted));
   color: #22c55e;
+}
+
+.hr-emp-status.is-late {
+  background: color-mix(in srgb, #f97316 18%, var(--card-muted));
+  color: #f97316;
 }
 
 .hr-emp-status.is-inactive {

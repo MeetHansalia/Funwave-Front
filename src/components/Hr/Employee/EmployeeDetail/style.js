@@ -29,6 +29,7 @@ export const employeeDetailClassNames = {
   infoLabel: "hr-emp-detail-info-label",
   infoValue: "hr-emp-detail-info-value",
   statusPresent: "hr-emp-detail-status is-present",
+  statusLate: "hr-emp-detail-status is-late",
   statusAbsent: "hr-emp-detail-status is-absent",
   statusSuspended: "hr-emp-detail-status is-suspended",
   permissionsGrid: "hr-emp-detail-perms-grid",
@@ -302,6 +303,11 @@ export const employeeDetailCss = `
 .hr-emp-detail-status.is-present {
   background: #22c55e;
   color: #052e16;
+}
+
+.hr-emp-detail-status.is-late {
+  background: color-mix(in srgb, #f97316 20%, transparent);
+  color: #fb923c;
 }
 
 .hr-emp-detail-status.is-absent {

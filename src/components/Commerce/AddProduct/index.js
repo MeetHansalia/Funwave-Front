@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useDispatch } from "react-redux";
+import { setSelectedOption } from "@/redux/Sidebar/slice";
 import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
 import {
   NEW_PRODUCT_INITIAL_FORM,
@@ -8,34 +10,71 @@ import {
 } from "@/utils/staticData";
 import { NEW_PRODUCT_TEXT } from "@/utils/variables";
 import {
-  newProductClassNames as classNames,
-  newProductCss,
-  newProductStyles as styles,
+  addProductClassNames as classNames,
+  addProductCss,
+  addProductStyles as styles,
 } from "./style";
 
-const NewProduct = ({ onCancel, onCreate }) => {
+const AddProduct = () => {
+  const dispatch = useDispatch();
   const [form, setForm] = useState(NEW_PRODUCT_INITIAL_FORM);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const categoryRef = useRef(null);
+
+  const goToProducts = () => {
+    dispatch(setSelectedOption("products"));
+  };
 
   const updateField = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
   };
 
+  const selectCategory = (category) => {
+    setForm((prev) => ({ ...prev, category }));
+    setIsCategoryOpen(false);
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
-    onCreate?.(form);
+    goToProducts();
   };
+
+  useEffect(() => {
+    if (!isCategoryOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!categoryRef.current?.contains(event.target)) {
+        setIsCategoryOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsCategoryOpen(false);
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isCategoryOpen]);
 
   return (
     <section className={classNames.content} style={styles.root}>
-      <style>{newProductCss}</style>
+      <style>{addProductCss}</style>
 
       <PageBreadcrumb
         items={[
-          { label: NEW_PRODUCT_TEXT.breadcrumbDashboard, option: "dashboard" },
-          { label: NEW_PRODUCT_TEXT.breadcrumbProducts, onClick: onCancel },
+          { label: NEW_PRODUCT_TEXT.breadcrumbInventory, option: "products" },
+          {
+            label: NEW_PRODUCT_TEXT.breadcrumbProducts,
+            onClick: goToProducts,
+          },
           { label: NEW_PRODUCT_TEXT.breadcrumbCurrent },
         ]}
-        onBack={onCancel}
+        onBack={goToProducts}
         backLabel={NEW_PRODUCT_TEXT.backLabel}
       />
 
@@ -45,14 +84,12 @@ const NewProduct = ({ onCancel, onCreate }) => {
       </header>
 
       <form onSubmit={handleSubmit}>
-        <div className="new-product-layout" style={styles.layout}>
+        <div className="add-product-layout" style={styles.layout}>
           <section style={styles.card} aria-labelledby="product-info-title">
             <h2 id="product-info-title" style={styles.cardTitle}>
               {NEW_PRODUCT_TEXT.infoTitle}
             </h2>
-            <p style={styles.cardSubtitle}>
-              {NEW_PRODUCT_TEXT.infoSubtitle}
-            </p>
+            <p style={styles.cardSubtitle}>{NEW_PRODUCT_TEXT.infoSubtitle}</p>
 
             <div style={styles.formStack}>
               <label style={styles.field}>
@@ -121,25 +158,63 @@ const NewProduct = ({ onCancel, onCreate }) => {
               </h2>
 
               <div style={styles.formStack}>
-                <label style={styles.field}>
-                  <span style={styles.label}>Category</span>
-                  <select
-                    className={classNames.select}
-                    name="category"
-                    value={form.category}
-                    onChange={updateField("category")}
-                    required
-                  >
-                    <option value="" disabled>
-                      Select category
-                    </option>
-                    {PRODUCT_CATEGORIES.map((category) => (
-                      <option key={category} value={category}>
-                        {category}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <div style={styles.field}>
+                  <span style={styles.label} id="category-label">
+                    Category
+                  </span>
+                  <div className={classNames.selectWrap} ref={categoryRef}>
+                    <button
+                      type="button"
+                      className={
+                        form.category
+                          ? classNames.selectTrigger
+                          : classNames.selectTriggerPlaceholder
+                      }
+                      aria-haspopup="listbox"
+                      aria-expanded={isCategoryOpen}
+                      aria-labelledby="category-label"
+                      onClick={() => setIsCategoryOpen((prev) => !prev)}
+                    >
+                      <span>{form.category || "Select category"}</span>
+                      <span
+                        className={
+                          isCategoryOpen
+                            ? classNames.selectChevronOpen
+                            : classNames.selectChevron
+                        }
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <input
+                      type="hidden"
+                      name="category"
+                      value={form.category}
+                      required
+                    />
+
+                    {isCategoryOpen ? (
+                      <div className={classNames.selectMenu} role="listbox">
+                        {PRODUCT_CATEGORIES.map((category) => (
+                          <button
+                            key={category}
+                            type="button"
+                            role="option"
+                            aria-selected={form.category === category}
+                            className={
+                              form.category === category
+                                ? classNames.selectOptionActive
+                                : classNames.selectOption
+                            }
+                            onClick={() => selectCategory(category)}
+                          >
+                            {category}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
 
                 <label style={styles.field}>
                   <span style={styles.label}>Status</span>
@@ -164,7 +239,7 @@ const NewProduct = ({ onCancel, onCreate }) => {
               <button
                 type="button"
                 className={classNames.cancelBtn}
-                onClick={onCancel}
+                onClick={goToProducts}
               >
                 Cancel
               </button>
@@ -176,4 +251,4 @@ const NewProduct = ({ onCancel, onCreate }) => {
   );
 };
 
-export default NewProduct;
+export default AddProduct;

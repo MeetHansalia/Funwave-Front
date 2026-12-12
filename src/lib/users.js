@@ -19,9 +19,23 @@ const USERS = [
   },
   {
     id: "3",
-    name: "Worker User",
+    name: "Manager User",
     email: DEMO_ACCOUNTS[2].email,
     password: DEMO_ACCOUNTS[2].password,
+    role: "manager",
+  },
+  {
+    id: "4",
+    name: "HR User",
+    email: DEMO_ACCOUNTS[3].email,
+    password: DEMO_ACCOUNTS[3].password,
+    role: "hr",
+  },
+  {
+    id: "5",
+    name: "Worker User",
+    email: DEMO_ACCOUNTS[4].email,
+    password: DEMO_ACCOUNTS[4].password,
     role: "worker",
   },
 ];

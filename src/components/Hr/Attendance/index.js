@@ -1,24 +1,67 @@
 "use client";
 
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { setSelectedOption } from "@/redux/Sidebar/slice";
 import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
-import { hrAttendanceClassNames as styles } from "./style";
+import AttendanceRate from "@/components/Hr/Dashboard/AttendanceRate";
+import { HR_ATTENDANCE_TEXT } from "@/utils/variables";
+import DepartmentCards from "./DepartmentCards";
+import DepartmentEmployees from "./DepartmentEmployees";
+import EmployeeType from "./EmployeeType";
+import { hrAttendanceClassNames as classNames, hrAttendanceCss } from "./style";
 
-const HrAttendance = ({ title, description, name }) => {
-  const heading = title || "Attendance";
+const HrAttendance = () => {
+  const dispatch = useDispatch();
+  const [selectedDepartment, setSelectedDepartment] = useState(null);
+
+  if (selectedDepartment) {
+    return (
+      <section className={classNames.content}>
+        <style>{hrAttendanceCss}</style>
+        <DepartmentEmployees
+          department={selectedDepartment}
+          onBack={() => setSelectedDepartment(null)}
+        />
+      </section>
+    );
+  }
 
   return (
-    <section className={styles.content}>
+    <section className={classNames.content}>
+      <style>{hrAttendanceCss}</style>
+
       <PageBreadcrumb
         items={[
-          { label: "HR", option: "hr-dashboard" },
-          { label: heading },
+          { label: HR_ATTENDANCE_TEXT.breadcrumbHr, option: "hr-dashboard" },
+          { label: HR_ATTENDANCE_TEXT.breadcrumbCurrent },
         ]}
-        backLabel="Back to HR dashboard"
+        backLabel={HR_ATTENDANCE_TEXT.backToHrDashboard}
       />
 
-      <h1>{heading}</h1>
-      {description ? <p className={styles.copy}>{description}</p> : null}
-      {name ? <p className={styles.welcome}>Welcome back, {name}.</p> : null}
+      <header className={classNames.header}>
+        <div className={classNames.headerLeft}>
+          <h1 className={classNames.heading}>{HR_ATTENDANCE_TEXT.todayLabel}</h1>
+        </div>
+
+        <button
+          type="button"
+          className={classNames.addBtn}
+          onClick={() => dispatch(setSelectedOption("hr-employee"))}
+        >
+          <span className={classNames.addBtnPlus} aria-hidden="true">
+            +
+          </span>
+          {HR_ATTENDANCE_TEXT.addButton}
+        </button>
+      </header>
+
+      <div className={classNames.grid}>
+        <AttendanceRate showFilters={false} initialPeriod="year" />
+        <EmployeeType />
+      </div>
+
+      <DepartmentCards onSelect={setSelectedDepartment} />
     </section>
   );
 };

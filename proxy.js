@@ -2,13 +2,23 @@ import { NextResponse } from "next/server";
 import { decrypt } from "@/lib/session-crypto";
 import { ROLE_HOME } from "@/lib/definitions";
 
-const protectedPrefixes = ["/admin", "/manage", "/worker", "/dashboard"];
+const protectedPrefixes = [
+  "/admin",
+  "/manage",
+  "/manager",
+  "/hr",
+  "/worker",
+  "/dashboard",
+];
 const publicRoutes = ["/login"];
+
+const matchesPrefix = (path, prefix) =>
+  path === prefix || path.startsWith(`${prefix}/`);
 
 export default async function proxy(req) {
   const path = req.nextUrl.pathname;
-  const isProtectedRoute = protectedPrefixes.some(
-    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  const isProtectedRoute = protectedPrefixes.some((prefix) =>
+    matchesPrefix(path, prefix),
   );
   const isPublicRoute = publicRoutes.includes(path);
 
@@ -29,14 +39,22 @@ export default async function proxy(req) {
     const role = session.role;
     const roleHome = ROLE_HOME[role] ?? "/login";
 
-    if (path.startsWith("/admin") && role !== "admin" && path !== roleHome) {
-      return NextResponse.redirect(new URL(roleHome, req.nextUrl));
-    }
-    if (path.startsWith("/manage") && role !== "manage" && path !== roleHome) {
-      return NextResponse.redirect(new URL(roleHome, req.nextUrl));
-    }
-    if (path.startsWith("/worker") && role !== "worker" && path !== roleHome) {
-      return NextResponse.redirect(new URL(roleHome, req.nextUrl));
+    const roleGuards = [
+      { prefix: "/admin", allowed: "admin" },
+      { prefix: "/manager", allowed: "manager" },
+      { prefix: "/manage", allowed: "manage" },
+      { prefix: "/hr", allowed: "hr" },
+      { prefix: "/worker", allowed: "worker" },
+    ];
+
+    for (const guard of roleGuards) {
+      if (
+        matchesPrefix(path, guard.prefix) &&
+        role !== guard.allowed &&
+        path !== roleHome
+      ) {
+        return NextResponse.redirect(new URL(roleHome, req.nextUrl));
+      }
     }
   }
 

@@ -2,12 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { ThemeToggle } from "@/app/components/theme-toggle";
-import { logout } from "@/app/actions/auth";
 import { BellIcon, PaletteIcon, SearchIcon } from "@/assets/svgs";
 import { toggleCustomiseOpen } from "@/redux/Customise/slice";
 import { useDispatch, useSelector } from "react-redux";
 import { newOrderPageOpen, notificationsToggle } from "@/redux/Header/slice";
+import { canAccessSidebarOption } from "@/lib/roleAccess";
 import { setSectionOpen, setSelectedOption } from "@/redux/Sidebar/slice";
+import AvatarMenu from "./AvatarMenu";
 import NotificationsDropdown from "./NotificationsDropdown";
 
 function getInitials(name = "") {
@@ -17,7 +18,14 @@ function getInitials(name = "") {
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
 
-export default function DashboardHeader({ name = "", email = "" }) {
+export default function DashboardHeader({
+  role = "admin",
+  name = "",
+  email = "",
+}) {
+  const canCreateOrder =
+    canAccessSidebarOption(role, "orders") ||
+    canAccessSidebarOption(role, "products");
   const initials = getInitials(name);
   const dispatch = useDispatch();
   const notificationsRef = useRef(null);
@@ -72,22 +80,39 @@ export default function DashboardHeader({ name = "", email = "" }) {
       </div>
 
       <div className="dash-topbar-actions">
-        <button
-          type="button"
-          className="dash-topbar-cta"
-          onClick={() => {
-            dispatch(setSectionOpen({ sectionId: "commerce", open: true }));
-            dispatch(setSelectedOption("orders"));
-            dispatch(newOrderPageOpen(true));
-          }}
-        >
-          <span className="dash-topbar-cta-plus" aria-hidden="true">
-            +
-          </span>
-          New Order
-        </button>
+        {canCreateOrder ? (
+          <>
+            <button
+              type="button"
+              className="dash-topbar-cta"
+              onClick={() => {
+                const canOrders = canAccessSidebarOption(role, "orders");
+                const canAddProduct = canAccessSidebarOption(
+                  role,
+                  "add-product",
+                );
+                dispatch(setSectionOpen({ sectionId: "commerce", open: true }));
+                if (canOrders) {
+                  dispatch(setSelectedOption("orders"));
+                  dispatch(newOrderPageOpen(true));
+                } else if (canAddProduct) {
+                  dispatch(setSelectedOption("add-product"));
+                } else {
+                  dispatch(setSelectedOption("products"));
+                }
+              }}
+            >
+              <span className="dash-topbar-cta-plus" aria-hidden="true">
+                +
+              </span>
+              {canAccessSidebarOption(role, "orders")
+                ? "New Order"
+                : "Add Product"}
+            </button>
 
-        <div className="dash-topbar-actions-divider" aria-hidden="true" />
+            <div className="dash-topbar-actions-divider" aria-hidden="true" />
+          </>
+        ) : null}
 
         <div className="dash-topbar-tools">
           <ThemeToggle className="dash-topbar-icon-btn" />
@@ -122,16 +147,7 @@ export default function DashboardHeader({ name = "", email = "" }) {
             {isNotificationsOpen ? <NotificationsDropdown /> : null}
           </div>
 
-          <form action={logout} className="dash-topbar-avatar-form">
-            <button
-              type="submit"
-              className="dash-topbar-avatar"
-              title={email ? `Sign out (${email})` : "Sign out"}
-              aria-label={`Sign out${name ? ` ${name}` : ""}`}
-            >
-              {initials}
-            </button>
-          </form>
+          <AvatarMenu initials={initials} name={name} email={email} />
         </div>
       </div>
     </header>

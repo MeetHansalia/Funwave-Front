@@ -26,10 +26,13 @@ const getSegmentMidpoint = (item, segment) => {
   return item.oneTime + item.late + item.absent / 2;
 };
 
-const AttendanceRate = () => {
-  const [period, setPeriod] = useState("month");
+const AttendanceRate = ({
+  showFilters = true,
+  initialPeriod = "month",
+}) => {
+  const [period, setPeriod] = useState(initialPeriod);
   const [hovered, setHovered] = useState(null);
-  const data = HR_ATTENDANCE_BY_PERIOD[period];
+  const data = HR_ATTENDANCE_BY_PERIOD[period] || HR_ATTENDANCE_BY_PERIOD.month;
   const columnsStyle = getColumnsStyle(data.length);
 
   const handlePeriodChange = (nextPeriod) => {
@@ -47,27 +50,29 @@ const AttendanceRate = () => {
         </h2>
 
         <div className={classNames.actions}>
-          <div
-            className={classNames.filterGroup}
-            role="group"
-            aria-label="Attendance time range"
-          >
-            {HR_ATTENDANCE_FILTER_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className={
-                  period === option.id
-                    ? classNames.filterBtnActive
-                    : classNames.filterBtn
-                }
-                aria-pressed={period === option.id}
-                onClick={() => handlePeriodChange(option.id)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+          {showFilters ? (
+            <div
+              className={classNames.filterGroup}
+              role="group"
+              aria-label="Attendance time range"
+            >
+              {HR_ATTENDANCE_FILTER_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={
+                    period === option.id
+                      ? classNames.filterBtnActive
+                      : classNames.filterBtn
+                  }
+                  aria-pressed={period === option.id}
+                  onClick={() => handlePeriodChange(option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           <button type="button" className={classNames.downloadBtn}>
             Download Report

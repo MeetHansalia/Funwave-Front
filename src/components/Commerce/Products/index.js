@@ -1,349 +1,165 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  PRODUCTS,
-  PRODUCT_STATUS_STYLES,
-  PRODUCT_STATUS_TABS,
-} from "@/utils/staticData";
-import { PRODUCTS_SUBTITLE } from "@/utils/variables";
-import {
-  ChevronIcon,
-  ColumnsIcon,
-  ExportIcon,
-  MoreIcon,
-  PlusIcon,
-  PRODUCT_ICONS,
-  SearchIcon,
-  ViewsIcon,
-} from "./icons";
+import { useMemo } from "react";
+import { useDispatch } from "react-redux";
+import { setSelectedOption } from "@/redux/Sidebar/slice";
 import PageBreadcrumb from "@/components/Dashboard/PageBreadcrumb";
-import NewProduct from "./NewProduct";
-import {
-  productsClassNames as classNames,
-  productsCss,
-  productsStyles as styles,
-} from "./style";
+import { getProductStockStats, PRODUCTS } from "@/utils/staticData";
+import { PRODUCTS_PAGE_TEXT } from "@/utils/variables";
+import { ExportIcon, PlusIcon } from "./icons";
+import { productsClassNames as classNames, productsCss } from "./style";
 
-const formatPrice = (value) => {
-  const amount = Number(value);
-  if (Number.isNaN(amount)) return "$0.00";
-  return `$${amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-};
+const ImportIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
-const formatCreatedDate = () => {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-  }).format(new Date());
-};
+const TotalProductsIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M12 3 4.5 7.5v9L12 21l7.5-4.5v-9L12 3z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+    <path d="M12 12 4.5 7.5M12 12v9M12 12 19.5 7.5" stroke="currentColor" strokeWidth="1.8" />
+  </svg>
+);
 
-const Products = ({ title, description }) => {
-  const heading = title || "Products";
-  const subtitle = description || PRODUCTS_SUBTITLE;
+const InStockIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.8" />
+    <path
+      d="m8.5 12.2 2.4 2.4 4.6-5"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
-  const [view, setView] = useState("list");
-  const [products, setProducts] = useState(PRODUCTS);
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
+const LowStockIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M12 4.5 3.8 19h16.4L12 4.5z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+    <path d="M12 10v4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    <circle cx="12" cy="17" r="1" fill="currentColor" />
+  </svg>
+);
 
-  const filteredProducts = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+const OutOfStockIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.8" />
+    <path d="m9 9 6 6M15 9l-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);
 
-    return products.filter((product) => {
-      const matchesStatus =
-        statusFilter === "all" ||
-        product.status.toLowerCase() === statusFilter;
+const Products = () => {
+  const dispatch = useDispatch();
+  const stats = useMemo(() => getProductStockStats(PRODUCTS), []);
 
-      if (!matchesStatus) return false;
-      if (!normalizedQuery) return true;
-
-      return (
-        product.name.toLowerCase().includes(normalizedQuery) ||
-        product.description.toLowerCase().includes(normalizedQuery) ||
-        product.category.toLowerCase().includes(normalizedQuery)
-      );
-    });
-  }, [products, query, statusFilter]);
-
-  const total = filteredProducts.length;
-  const pageCount = Math.max(1, Math.ceil(total / rowsPerPage));
-  const currentPage = Math.min(page, pageCount);
-  const startIndex = (currentPage - 1) * rowsPerPage;
-  const pageItems = filteredProducts.slice(
-    startIndex,
-    startIndex + rowsPerPage,
-  );
-  const showingFrom = total === 0 ? 0 : startIndex + 1;
-  const showingTo = Math.min(startIndex + rowsPerPage, total);
-
-  const handleStatusChange = (nextStatus) => {
-    setStatusFilter(nextStatus);
-    setPage(1);
-  };
-
-  const handleRowsChange = (event) => {
-    setRowsPerPage(Number(event.target.value));
-    setPage(1);
-  };
-
-  const handleCreateProduct = (form) => {
-    const nextProduct = {
-      id: `prod-${Date.now()}`,
-      name: form.name.trim(),
-      description: form.description.trim() || "No description provided",
-      category: form.category,
-      status: form.status,
-      stock: Number(form.stock) || 0,
-      price: formatPrice(form.price),
-      created: formatCreatedDate(),
-      icon: "layout",
-      color: "var(--accent)",
-    };
-
-    setProducts((prev) => [nextProduct, ...prev]);
-    setStatusFilter("all");
-    setQuery("");
-    setPage(1);
-    setView("list");
-  };
-
-  if (view === "create") {
-    return (
-      <NewProduct
-        onCancel={() => setView("list")}
-        onCreate={handleCreateProduct}
-      />
-    );
-  }
+  const statCards = [
+    {
+      id: "total",
+      label: PRODUCTS_PAGE_TEXT.totalProducts,
+      value: stats.total,
+      iconClass: classNames.iconTotal,
+      valueClass: classNames.valueTotal,
+      Icon: TotalProductsIcon,
+    },
+    {
+      id: "in-stock",
+      label: PRODUCTS_PAGE_TEXT.inStock,
+      value: stats.inStock,
+      iconClass: classNames.iconInStock,
+      valueClass: classNames.valueInStock,
+      Icon: InStockIcon,
+    },
+    {
+      id: "low-stock",
+      label: PRODUCTS_PAGE_TEXT.lowStock,
+      value: stats.lowStock,
+      iconClass: classNames.iconLowStock,
+      valueClass: classNames.valueLowStock,
+      Icon: LowStockIcon,
+    },
+    {
+      id: "out-of-stock",
+      label: PRODUCTS_PAGE_TEXT.outOfStock,
+      value: stats.outOfStock,
+      iconClass: classNames.iconOutOfStock,
+      valueClass: classNames.valueOutOfStock,
+      Icon: OutOfStockIcon,
+    },
+  ];
 
   return (
-    <section className={classNames.content} style={styles.root}>
+    <section className={classNames.content}>
       <style>{productsCss}</style>
 
       <PageBreadcrumb
         items={[
-          { label: "Dashboard", option: "dashboard" },
-          { label: "Products" },
+          {
+            label: PRODUCTS_PAGE_TEXT.breadcrumbInventory,
+            option: "products",
+          },
+          { label: PRODUCTS_PAGE_TEXT.breadcrumbCurrent },
         ]}
-        backLabel="Back to dashboard"
+        backLabel={PRODUCTS_PAGE_TEXT.backToInventory}
       />
 
-      <header style={styles.header}>
-        <div style={styles.titleBlock}>
-          <h1 style={styles.heading}>{heading}</h1>
-          <p style={styles.copy}>{subtitle}</p>
-        </div>
-        <button
-          type="button"
-          className={classNames.addBtn}
-          onClick={() => setView("create")}
-        >
-          <PlusIcon />
-          Add Product
-        </button>
-      </header>
+      <header className={classNames.hero}>
+        <div className={classNames.heroRow}>
+          <div className={classNames.titleBlock}>
+            <h1 className={classNames.heading}>{PRODUCTS_PAGE_TEXT.title}</h1>
+            <p className={classNames.copy}>{PRODUCTS_PAGE_TEXT.subtitle}</p>
+          </div>
 
-      <div style={styles.toolbar}>
-        <div style={styles.tabs} role="tablist" aria-label="Product status">
-          {PRODUCT_STATUS_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={statusFilter === tab.id}
-              className={`${classNames.tab}${statusFilter === tab.id ? " is-active" : ""}`}
-              onClick={() => handleStatusChange(tab.id)}
-            >
-              {tab.label}
+          <div className={classNames.actions}>
+            <button type="button" className={classNames.secondaryBtn}>
+              <ImportIcon />
+              {PRODUCTS_PAGE_TEXT.importButton}
             </button>
-          ))}
-        </div>
-
-        <div className="products-tools-row" style={styles.tools}>
-          <label style={styles.search}>
-            <SearchIcon />
-            <input
-              style={styles.searchInput}
-              type="search"
-              placeholder="Search products..."
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(1);
-              }}
-            />
-          </label>
-
-          <button type="button" className={classNames.toolBtn}>
-            <PlusIcon />
-            Category
-          </button>
-          <button type="button" className={classNames.toolBtn}>
-            <ViewsIcon />
-            Views
-          </button>
-          <button type="button" className={classNames.toolBtn}>
-            <ColumnsIcon />
-            Columns
-          </button>
-          <button type="button" className={classNames.toolBtn}>
-            <ExportIcon />
-            Export
-          </button>
-        </div>
-      </div>
-
-      <div style={styles.panel}>
-        <div style={styles.tableWrap}>
-          <table style={styles.table}>
-            <thead>
-              <tr>
-                <th className={classNames.th}>Product</th>
-                <th className={classNames.th}>Category</th>
-                <th className={classNames.th}>Status</th>
-                <th className={classNames.th}>Stock</th>
-                <th className={classNames.th}>Price</th>
-                <th className={classNames.th}>Created</th>
-                <th className={classNames.th} aria-label="Actions" />
-              </tr>
-            </thead>
-            <tbody>
-              {pageItems.length === 0 ? (
-                <tr>
-                  <td
-                    className={classNames.td}
-                    colSpan={7}
-                    style={{ textAlign: "center", color: "var(--label)" }}
-                  >
-                    No products found.
-                  </td>
-                </tr>
-              ) : (
-                pageItems.map((product) => {
-                  const Icon =
-                    PRODUCT_ICONS[product.icon] || PRODUCT_ICONS.layout;
-                  const statusStyle =
-                    PRODUCT_STATUS_STYLES[product.status] ||
-                    PRODUCT_STATUS_STYLES.Draft;
-
-                  return (
-                    <tr key={product.id}>
-                      <td className={classNames.td}>
-                        <div style={styles.productCell}>
-                          <span
-                            className={classNames.icon}
-                            style={{
-                              background: `color-mix(in srgb, ${product.color} 16%, transparent)`,
-                              borderColor: `color-mix(in srgb, ${product.color} 28%, transparent)`,
-                              color: product.color,
-                            }}
-                          >
-                            <Icon color={product.color} />
-                          </span>
-                          <div style={styles.productText}>
-                            <p style={styles.productName}>{product.name}</p>
-                            <p style={styles.productDesc}>
-                              {product.description}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className={classNames.td}>
-                        <span className={classNames.category}>
-                          {product.category}
-                        </span>
-                      </td>
-                      <td className={classNames.td}>
-                        <span
-                          className={classNames.status}
-                          style={statusStyle}
-                        >
-                          {product.status}
-                        </span>
-                      </td>
-                      <td className={classNames.td}>{product.stock}</td>
-                      <td className={classNames.td}>{product.price}</td>
-                      <td className={classNames.td}>{product.created}</td>
-                      <td className={classNames.td}>
-                        <button
-                          type="button"
-                          className={classNames.moreBtn}
-                          aria-label={`Actions for ${product.name}`}
-                        >
-                          <MoreIcon />
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        <div style={styles.footer}>
-          <p style={styles.footerMeta}>
-            Showing {showingFrom}-{showingTo} of {total} results
-          </p>
-
-          <div style={styles.footerControls}>
-            <label style={styles.rowsLabel}>
-              Rows per page
-              <select
-                className={classNames.rowsSelect}
-                value={rowsPerPage}
-                onChange={handleRowsChange}
-              >
-                <option value={5}>5</option>
-                <option value={10}>10</option>
-                <option value={15}>15</option>
-              </select>
-            </label>
-
-            <button
-              type="button"
-              className={classNames.pageBtn}
-              onClick={() => setPage((prev) => Math.max(1, prev - 1))}
-              disabled={currentPage <= 1}
-            >
-              <ChevronIcon direction="left" />
-              Previous
+            <button type="button" className={classNames.secondaryBtn}>
+              <ExportIcon />
+              {PRODUCTS_PAGE_TEXT.exportButton}
             </button>
-
-            <div style={styles.pageList}>
-              {Array.from({ length: pageCount }, (_, index) => {
-                const pageNumber = index + 1;
-                return (
-                  <button
-                    key={pageNumber}
-                    type="button"
-                    className={`${classNames.pageBtn}${currentPage === pageNumber ? " is-active" : ""}`}
-                    onClick={() => setPage(pageNumber)}
-                  >
-                    {pageNumber}
-                  </button>
-                );
-              })}
-            </div>
-
             <button
               type="button"
-              className={classNames.pageBtn}
-              onClick={() => setPage((prev) => Math.min(pageCount, prev + 1))}
-              disabled={currentPage >= pageCount}
+              className={classNames.addBtn}
+              onClick={() => dispatch(setSelectedOption("add-product"))}
             >
-              Next
-              <ChevronIcon direction="right" />
+              <PlusIcon />
+              {PRODUCTS_PAGE_TEXT.addButton}
             </button>
           </div>
         </div>
+      </header>
+
+      <div className={classNames.statsGrid}>
+        {statCards.map(({ id, label, value, iconClass, valueClass, Icon }) => (
+          <article key={id} className={classNames.statCard}>
+            <span className={iconClass} aria-hidden="true">
+              <Icon />
+            </span>
+            <div className={classNames.statBody}>
+              <p className={classNames.statLabel}>{label}</p>
+              <p className={valueClass}>{value}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
